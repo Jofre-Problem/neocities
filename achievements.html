@@ -1,0 +1,205 @@
+<!--
+   ___  ___   _   _ _____ _____ _ _____ 
+  |_  |/ _ \ | \ | /  __ \  _  ( )  ___|
+    | / /_\ \|  \| | /  \/ | | |/\ `--. 
+    | |  _  || . ` | |   | | | |  `--. \
+/\__/ / | | || |\  | \__/\ \_/ / /\__/ /
+\____/\_| |_/\_| \_/\____/\___/  \____/
+
+Hey! Welcome to the page. This is still heavilly under construction,
+but I hope you like it regardless!
+--><!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jofre Achievements</title>
+    <link rel="stylesheet" href="css/contracker.css">
+    <link rel="icon" href="images/logo-tf2.png" type="image/x-icon">
+    <script src="js/achievements.js"></script>
+</head>
+
+<body>
+    <div class="black-screen hidden">
+        <h2>Who turned off the lights?!!!</h2>
+        <p>You didn't have to do that yknow?</p>
+        <p>I'm not even mad, I'm just disappointed.</p>
+        <p class="yapathon">
+            I mean literally, like what could you have possibly expected to happen when you clicked that switch? Have you even considered to think about the consequences of my website by turning off this machine? :(
+            Working on and off and on and off for the power supply to last, to work well, to not fail, to be up all the time. And all it took was one person coming in here like they own the place and TURN IT OFF?????
+            I mean for example, how am I even supposed to find my own fridge now? The lights are off! OFF!!! Now I can't get my food, I can't find my PC to fix the power outage, I can't even find the light switch to this room. 
+            Yknow what, no I don't even want to deal with this right now. I am going back to sleep and you have fun finding the switch and turning it on yourself. You better fix this issue before I get back! Otherwise there will be consequences! 
+            All I'm saying is, that I have a limitless supply of Lego Bricks I WILL place in your room at night so when you'll wake up in the middle of the night, you will experience what it's like!
+        </p>
+        <p class="fine">
+            Ugh, fine. Here's your achievement.
+        </p>
+        <button class="yapathon-button" onclick="setAchievement(achievements.blackout); toggleBlackScreen()">Okay shut up, give me my achievement...</button>
+    </div>
+    <div class="contracker-border">
+        <img src="images/contracker-border.webp" class="border-image" alt="ConTracker Border">
+        <button class="clickable-area" onclick="toggleBlackScreen()"></button>
+        <div class="contracker-screen">
+            <div class="navigation-bar">
+                <div class="back-button"><a style="text-decoration: none; color: #bbb;" href="index.html">
+                        &lt;&lt; back</a>
+                </div>
+                <div class="path">.\root\jancos</div>
+            </div>
+            <img style="position: relative; left: 254px;" src="images/title.webp" alt="Jancos Neocity">
+            <p style="text-align: center; color: rgb(227, 104, 104); margin-top: 10px;">These achievements are not yet implemented! (They may lock again after changes still this is a test version)</p>
+            <p style="text-align: center; color: rgb(227, 104, 104); margin-top: 5px;">The available ones will have an <span style="color: #e67e22;">orange</span> title.</p>
+            <div class="achievement-map">
+                <!-- Achievements -->
+                <div class="node locked" id="a-generosity" onclick="setAchievement(achievements.generosity)">
+                    <div class="node-icon">
+                        <div class="lock-icon"></div>
+                        <div class="achievement-icon hidden">
+                            <img src="images/gift.webp" alt="Generosity">
+                        </div>
+                    </div>
+                    <div class="node-label available">Generosity</div>
+                    <div class="node-description">
+                        <p>Sometimes it really<br>is that easy.</p>
+                    </div>
+                </div>
+                <div class="node locked">
+                    <div class="node-icon">
+                        <div class="lock-icon"></div>
+                    </div>
+                    <div class="node-label">Secrets!</div>
+                    <div class="node-description">
+                        <p>Find the forgotten<br>page of secrets!</p>
+                    </div>
+                </div>
+                <div class="node locked" id="a-often">
+                    <div class="node-icon">
+                        <div class="lock-icon"></div>
+                        <div class="achievement-icon hidden">
+                            <img src="images/often.webp" alt="Often">
+                        </div>
+                    </div>
+                    <div class="node-label available">You come here often?</div>
+                    <div class="node-description">
+                        <p>Visit the achievements<br> page 10 times!</p>
+                    </div>
+                </div>
+                <div class="node locked">
+                    <div class="node-icon">
+                        <div class="lock-icon"></div>
+                    </div>
+                    <div class="node-label">Broken &gt;:(</div>
+                    <div class="node-description">
+                        <p>Break the game! <br>(But what game?)</p>
+                    </div>
+                </div>
+                <div class="node locked">
+                    <div class="node-icon">
+                        <div class="lock-icon"></div>
+                    </div>
+                    <div class="node-label">Bug hunter</div>
+                    <div class="node-description">
+                        <p>I swear I saw it<br>somewhere...</p>
+                    </div>
+                </div>
+                <div class="node locked">
+                    <div class="node-icon">
+                        <div class="lock-icon"></div>
+                    </div>
+                    <div class="node-label">"Saxton Punch!"</div>
+                    <div class="node-description">
+                        <p>I'd run if I were you... <br>Or don't, I don't care.</p>
+                    </div>
+                </div>
+                <div class="node locked">
+                    <div class="node-icon">
+                        <div class="lock-icon"></div>
+                    </div>
+                    <div class="node-label">Mann Co.'s favorite</div>
+                    <div class="node-description">
+                        <p>You do know that this isn't <br>the actual game right?</p>
+                    </div>
+                </div>
+                <div class="node locked">
+                    <div class="node-icon">
+                        <div class="lock-icon"></div>
+                    </div>
+                    <div class="node-label">Thank you, come again!</div>
+                    <div class="node-description">
+                        <p>Sign the guestbook!</p>
+                    </div>
+                </div>
+                <div class="node locked" id="a-blackout">
+                    <div class="node-icon">
+                        <div class="lock-icon"></div>
+                        <div class="achievement-icon hidden">
+                            <img src="images/blackout.webp" alt="Total Blackout">
+                        </div>
+                    </div>
+                    <div class="node-label available">Total Blackout</div>
+                    <div class="node-description">
+                        <p>I mean I guess we <br>gotta save power</p>
+                    </div>
+                </div>
+                <div class="node locked">
+                    <div class="node-icon">
+                        <div class="lock-icon"></div>
+                    </div>
+                    <div class="node-label">Meet the Team</div>
+                    <div class="node-description">
+                        <p>They're surely thrilled<br> to meet you</p>
+                    </div>
+                </div>
+                <div class="node locked">
+                    <div class="node-icon">
+                        <div class="lock-icon"></div>
+                    </div>
+                    <div class="node-label">Heavy update</div>
+                    <div class="node-description">
+                        <p>Yea, it's releasing <br>on- <i>*dies*</i></p>
+                    </div>
+                </div>
+                <div class="node locked">
+                    <div class="node-icon">
+                        <div class="lock-icon"></div>
+                    </div>
+                    <div class="node-label">Scholar</div>
+                    <div class="node-description">
+                        <p>Enter the code library<br>and find the secret!</p>
+                    </div>
+                </div>
+                <div class="node locked">
+                    <div class="node-icon">
+                        <div class="lock-icon"></div>
+                    </div>
+                    <div class="node-label">???</div>
+                    <div class="node-description">
+                        <p>???</p>
+                    </div>
+                </div>
+            </div>
+
+            <!--
+            <div class="stats-bar">
+                <div class="completed-stats">
+                    <div class="completed-icon"></div>
+                    <span>: 0</span>
+                </div>
+                <div class="stars-stats">
+                    <div class="star-icon"></div>
+                    <span>: 2</span>
+                </div>
+                <div class="total-stats">
+                    <div class="star-empty-icon"></div>
+                    <span>: 8/16</span>
+                </div>
+            </div>
+            -->
+        </div>
+    </div>
+    <script src="js/ach.js"></script>
+<!-- Added by website-downloader.com to the free version of this archive. -->
+<div style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#ffffff;color:#0f172a;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 2px 8px rgba(15,23,42,.12);padding:8px 12px;max-width:280px">
+  <a href="https://website-downloader.com" style="color:#2563eb;text-decoration:underline;font-weight:600" target="_blank" rel="noopener">website-downloader.com</a>
+  <span style="color:#475569"> — saved offline for free</span>
+</div>
+
+</body></html>

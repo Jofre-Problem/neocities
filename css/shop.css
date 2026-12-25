@@ -1,0 +1,407 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'TF2 Build', Arial, sans-serif;
+    background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF8WlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDUgNzkuMTYzNDk5LCAyMDE4LzA4LzEzLTE2OjQwOjIyICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ0MgMjAxOSAoTWFjaW50b3NoKSIgeG1wOkNyZWF0ZURhdGU9IjIwMjQtMDQtMDdUMTU6MTY6NTQrMDI6MDAiIHhtcDpNb2RpZnlEYXRlPSIyMDI0LTA0LTA3VDE1OjE4OjMwKzAyOjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDI0LTA0LTA3VDE1OjE4OjMwKzAyOjAwIiBkYzpmb3JtYXQ9ImltYWdlL3BuZyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgcGhvdG9zaG9wOklDQ1Byb2ZpbGU9InNSR0IgSUVDNjE5NjYtMi4xIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjYzMDg0M2JhLWFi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');
+    background-color: #2a2722;
+    color: #e6e1d2;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.nav {
+    display: flex;
+    background-color: #2a2722;
+    border-bottom: 1px solid #3e3c37;
+    padding: 10px 0;
+    height: 60px;
+}
+
+.nav-item {
+    padding: 10px 20px;
+    text-decoration: none;
+    color: #aca592;
+    font-size: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-right: 1px solid #3e3c37;
+    transition: color 0.2s;
+}
+
+.nav-item:hover {
+    color: #e6e1d2;
+}
+
+.nav-item.active {
+    color: #e6e1d2;
+}
+
+.content {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    gap: 20px;
+}
+
+.left-panel {
+    flex: 1;
+    min-width: 300px;
+}
+
+.mann-co-logo {
+    background-color: #e6e1d2;
+    border: 5px solid #433f39;
+    padding: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.mann-co-logo h1 {
+    font-size: 42px;
+    color: #3a2a1a;
+    margin: 0;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.mann-co-logo .tagline {
+    font-size: 16px;
+    color: #3a2a1a;
+    margin: 5px 0 20px;
+    font-weight: bold;
+}
+
+.mann-co-logo .quote {
+    font-size: 18px;
+    color: #3a2a1a;
+    font-weight: bold;
+    margin: 20px 0 5px;
+}
+
+.mann-co-logo .attribution {
+    color: #3a2a1a;
+    font-style: italic;
+    margin: 0;
+    font-size: 14px;
+    text-align: right;
+    padding-right: 50px;
+}
+
+.browse-button {
+    background: linear-gradient(to bottom, #948e79, #736e5c);
+    border: none;
+    color: #e6e1d2;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.browse-button:hover {
+    background: linear-gradient(to bottom, #a09a84, #847e6a);
+}
+
+.premium-box {
+    background-color: #753d3d;
+    border: 1px solid #5a2e2e;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.premium-box h3 {
+    color: #e6e1d2;
+    margin: 0 0 15px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.premium-content {
+    background-color: #2a1717;
+    /*padding: 15px;*/
+    display: flex;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.premium-feature {
+    color: #e6e1d2;
+    margin: 10px 0;
+    font-size: 14px;
+    position: relative;
+    padding-left: 25px;
+}
+
+.premium-feature:before {
+    content: "›";
+    position: absolute;
+    left: 10px;
+    color: #e6e1d2;
+    font-size: 18px;
+}
+
+.premium-bonus {
+    display: flex;
+    /*margin-top: 20px;*/
+    align-items: center;
+}
+
+.premium-hat {
+    width: 70px;
+    height: 70px;
+    background-color: #e6e1d2;
+    border-radius: 50%;
+    margin-right: 15px;
+    border: 2px solid #5a2e2e;
+    position: relative;
+    overflow: hidden;
+}
+
+.premium-hat:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 15px;
+    background-color: #c65032;
+}
+
+.premium-bonus-text {
+    color: #e6e1d2;
+    flex: 1;
+}
+
+/* Right panel - Store items */
+.right-panel {
+    flex: 2;
+    min-width: 600px;
+}
+
+.promo-banner {
+    background-color: #2a2722;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.promo-text {
+    font-size: 18px;
+    color: #e6e1d2;
+    margin: 0;
+}
+
+.promo-text .highlight {
+    color: #c65032;
+    font-weight: bold;
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.tab {
+    background-color: #2a2722;
+    color: #e6e1d2;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    flex: 1;
+    text-align: center;
+}
+
+.tab.active {
+    background-color: #3e3c37;
+}
+
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.item {
+    background-color: #2a2722;
+    position: relative;
+    padding: 10px;
+    text-align: center;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.item-image {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+    display: block;
+}
+
+.item-price {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.new-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: #ffda44;
+    color: #000;
+    padding: 2px 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.pagination-arrow {
+    width: 30px;
+    height: 30px;
+    background-color: #3e3c37;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    margin: 0 10px;
+}
+
+.pagination-text {
+    font-size: 16px;
+    color: #e6e1d2;
+}
+
+.backpack-info {
+    background-color: #2a2722;
+    padding: 15px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.backpack-text {
+    font-size: 16px;
+    color: #e6e1d2;
+    margin-right: 15px;
+}
+
+.cart-icon {
+    font-size: 24px;
+    margin-right: 10px;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    margin: 30px 0;
+}
+
+.footer-button, .close-button {
+    background: linear-gradient(to bottom, #948e79, #736e5c);
+    border: none;
+    color: #e6e1d2;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.footer-button:hover {
+    background: linear-gradient(to bottom, #a09a84, #847e6a);
+}
+
+.city-content {
+    padding: 10px;
+    border-top: none;
+}
+
+.city-content .my-button {
+    color: #a8a7a7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.city-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    margin: 0 5px;
+}
+
+.city-content textarea {
+    width: 250px;
+    margin: 0;
+    padding: 0;
+}
+
+.hidden{
+    display: none !important;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 1000px) {
+    .content {
+        flex-direction: column;
+    }
+
+    .left-panel,
+    .right-panel {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .items-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .nav {
+        overflow-x: auto;
+        justify-content: flex-start;
+    }
+
+    .items-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mann-co-logo h1 {
+        font-size: 32px;
+    }
+
+    .footer-button {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+}

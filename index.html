@@ -1,0 +1,337 @@
+<!--
+   ___  ___   _   _ _____ _____ _ _____ 
+  |_  |/ _ \ | \ | /  __ \  _  ( )  ___|
+    | / /_\ \|  \| | /  \/ | | |/\ `--. 
+    | |  _  || . ` | |   | | | |  `--. \
+/\__/ / | | || |\  | \__/\ \_/ / /\__/ /
+\____/\_| |_/\_| \_/\____/\___/  \____/
+
+Hey! Welcome to the page. This is still heavilly under construction,
+but I hope you like it regardless!
+--><!DOCTYPE html><html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jofre Neocity</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/server-browser.css">
+    <link rel="icon" href="images/logo-tf2.png" type="image/x-icon">
+</head>
+
+<body>
+    <div class="server-browser-overlay" id="serverBrowserOverlay">
+        <div class="server-browser">
+            <div class="server-browser-header">
+                <div class="server-browser-title">Servers</div>
+                <div class="server-browser-close" onclick="toggleServerBrowser()">✕</div>
+            </div>
+
+            <div class="server-browser-tabs">
+                <div id="neocities-btn" class="server-browser-tab active" onclick="toggleServerBrowser('neocities')">Neocities</div>
+                <div id="changelog-btn" class="server-browser-tab" onclick="toggleServerBrowser('changelog')">Changelog</div>
+                <div class="server-browser-tab">History</div>
+                <div class="server-browser-tab">Spectate</div>
+                <div class="server-browser-tab">Lan</div>
+                <div class="server-browser-tab">Friends</div>
+                <div class="server-browser-tab">Blacklisted Servers</div>
+            </div>
+
+            <div class="server-list-body">
+                <table class="server-list">
+                    <thead class="server-list-header">
+                        <tr>
+                            <th>Server Name <span class="sort-arrow">▼</span></th>
+                            <th>Game</th>
+                            <th>Players</th>
+                            <th>Map</th>
+                            <th>Latency</th>
+                            <th>Tags</th>
+                        </tr>
+                    </thead>
+                    <!--
+                    <tbody>
+                        <tr>
+                            <td><span class="server-name">NOOBS WELCOME! TF2 [EU/Inc. Server!!!]</span></td>
+                            <td>Team Fortress</td>
+                            <td class="player-count">25/32</td>
+                            <td>pl_goldrush</td>
+                            <td class="latency good-ping">28</td>
+                            <td class="tags-column">cp,increased_maxplayers</td>
+                        </tr>
+                        <tr>
+                            <td><span class="server-name">CyBoTe's Melee Only Server!</span></td>
+                            <td>Team Fortress</td>
+                            <td class="player-count">0/18</td>
+                            <td>koth_sawmill</td>
+                            <td class="latency good-ping">35</td>
+                            <td class="tags-column">cp,respawnlimit</td>
+                        </tr>
+                        <tr class="locked">
+                            <td><span class="server-name">Password Protected Server Example</span></td>
+                            <td>Team Fortress</td>
+                            <td class="player-count">14/32</td>
+                            <td>pl_badwater</td>
+                            <td class="latency medium-ping">45</td>
+                            <td class="tags-column">increased_maxplayers:payload</td>
+                        </tr>
+                    </tbody>
+                -->
+                </table>
+                <div class="neocity-list" id="neocities-tab">
+                    <h2>Neocities I like</h2>
+                    <a href="https://frutigeraeroarchive.org/" alt="Frutiger Aero Website"><img src="https://frutigeraeroarchive.org/images/buttons/frutigeraeroarchive_button.png" alt="88x31 - Frutiger Aero Archive" title="Back to Frutiger Aero Archive"></a>
+                    <a href="https://daliwali.neocities.org/"><img src="https://daliwali.neocities.org/assets/daliwali-1.png" alt="daliwali" width="88" height="31"></a>
+                    <a href="https://daniele63.com/" download=""><img src="https://daniele63.com/images/danieles_button_alt_1.jpg" title="Alt 1"></a>
+                    <a href="https://virtually-isolated.neocities.org/"><img src="https://virtually-isolated.neocities.org/images/button.png" width="88" height="31" border="0"></a>
+                    <a href="https://dexaroth.neocities.org/"><img src="https://dexaroth.neocities.org/img/dexaroth dexcentral button.gif" alt=""></a>
+                    <a href="https://tabbygarf.neocities.org"><img src="https://tabbygarf.club/tabbygarf button.png" width="88px" alt="''I can feel myself rot...''"></a>
+                    <a href="https://theabsoluterealm.com/" target="_blank"> <img alt="the absolute realm" src="https://theabsoluterealm.com/buttons/absolute-realm.gif"></a>
+                    <a href="https://deepslatetiles.neocities.org/" target="_blank"><img src="https://file.garden/ZTHIU3KnrXRNz4wB/neocities/button(2).png" alt="deepslatetiles-neocities"> <img alt=""></a>
+                    <a href="https://caitsith.neocities.org/"><img src="https://caitsith.neocities.org/sitebutton.gif" alt="the button of caitsith.neocities.org " width="88" height="31"></a>
+                    <a href="https://mxbo.neocities.org"><img src="https://mxbo.neocities.org/img/button-mxbo.gif"></a>
+                    <a href="https://dashweb.neocities.org/" target="_blank"><img src="https://dashweb.neocities.org/images/dash.gif"></a>
+                    <a href="https://skykristal.art"><img src="https://i.ibb.co/M5JC39g0/skykristal-button-2025.png" width="88px"></a>
+                    <a href="https://billsworld.neocities.org/" target="_blank"><img src="https://billsworld.neocities.org/images/billsworld.gif"></a>
+                    <a href="https://dimden.dev/"><img src="https://dimden.dev/services/images/88x31.gif"></a>
+                    <a href="https://cl4m0.art" rel="external" target="_blank" title="CL4M0.art"><img src="https://cl4m0.art/images/btns/88x31b.png" border="0" alt="CL4M0.art"></a>
+                </div>
+                <div class="neocity-list hidden" id="changelog-tab">
+                    <h2>Changelog</h2>
+                    <p class="changelog-item">
+                        <span class="changelog-date">2025-05-01</span>
+                        <span class="changelog-title">Changelogs!</span>
+                        <span class="changelog-description">Made the Server Browser have working tabs (only the first 2 for now), and added changelogs to a new tab :)</span>
+                    </p>
+                    <p class="changelog-item">
+                        <span class="changelog-date">2025-04-22 - 2025-04-29</span>
+                        <span class="changelog-title">Development</span>
+                        <span class="changelog-description">I didn't log the changes I made to the site, so I'm not 100% what and when. I mean I know what, but I don't know when I added them lol (maybe I'll stop being lazy and make a git repo for myself...)</span>
+                    </p>
+                    <p class="changelog-item">
+                        <span class="changelog-date">2025-04-22</span>
+                        <span class="changelog-title">Initial page creation</span>
+                        <span class="changelog-description">I created the initial page, look and feel of the site.</span>
+                    </p>
+                    <p class="changelog-item">
+                        <span class="changelog-date">2025-04-21</span>
+                        <span class="changelog-title">Initial account creation</span>
+                        <span class="changelog-description">I created my account on neocities.org.</span>
+                    </p>
+                    
+                </div>
+            </div>
+
+            <div class="server-browser-footer">
+                <div class="filter-section">
+                    <div class="filter-group">
+                        <span class="filter-label">Tags</span>
+                        <select class="filter-dropdown">
+                            <option>include</option>
+                            <option>exclude</option>
+                        </select>
+                    </div>
+                    <input type="text" class="filter-dropdown" style="flex: 2; margin-right: 10px;">
+                    <button class="browser-button">Add common tags...</button>
+                </div>
+
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <span class="filter-label">Game</span>
+                        <select class="filter-dropdown">
+                            <option>Team Fortress 2</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">Latency</span>
+                        <select class="filter-dropdown">
+                            <option> 100</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <span class="filter-label">Map</span>
+                        <input type="text" class="filter-dropdown">
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">Location</span>
+                        <select class="filter-dropdown">
+                            <option>EU - West</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-checkbox-container">
+                    <div class="filter-checkbox-group">
+                        <input type="checkbox" id="simplified" class="filter-checkbox">
+                        <label for="simplified">Simplified list</label>
+                    </div>
+                    <div class="filter-checkbox-group">
+                        <input type="checkbox" id="notfull" class="filter-checkbox">
+                        <label for="notfull">Server not full</label>
+                    </div>
+                    <div class="filter-checkbox-group">
+                        <input type="checkbox" id="hasusers" class="filter-checkbox">
+                        <label for="hasusers">Has users playing</label>
+                    </div>
+                    <div class="filter-checkbox-group">
+                        <input type="checkbox" id="notpassword" class="filter-checkbox" checked="">
+                        <label for="notpassword">Is not password protected</label>
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <div id="filter-tags" style="flex: 1; font-size: 11px; color: #aaa; align-self: center; padding-right: 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
+                        Team Fortress 2; secure; US - West; latency &lt; 100; has no password </div>
+                            <button class="browser-button">Quick refresh</button>
+                            <button class="browser-button">Refresh all</button>
+                            <button class="browser-button" style="min-width: 80px;">Connect</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+
+            <div class="top-icons">
+                <!-- NEED SOME STUFF FOR THE ICONS :I
+            <div class="top-icon">
+                <img src="" alt="TV">
+            </div>
+            <div class="top-icon">
+                <img src="" alt="Videos">
+            </div>
+            <div class="top-icon">
+                <img src="" alt="Mail">
+            </div>
+        -->
+            </div>
+            <div class="menu-container">
+                <img src="images/title.webp" alt="TF2 Logo" class="logo">
+
+                <div class="menu-section">
+                    <div class="section-header">About me</div>
+                    <div class="menu-item"><a href="general.html">
+                            <span class="icon">🌐</span>GENERAL</a>
+                    </div>
+                    <!--<div class="menu-item-dim"><a>
+                            <span class="icon">🏗️</span>PROJECTS</a>
+                        <span class="new-badge">SOON!</span>
+                    </div>-->
+                    <div class="menu-item"><a href="images.html">
+                            <span class="icon">🖼️</span>IMAGES</a>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="section-header">STUFF</div>
+                    <div class="menu-item-dim">
+                        <a>
+                            <span class="icon">💬</span>BLOG
+                            <!--<span class="new-badge" style="background-color: #009dff;">NEW!</span>-->
+                            <span class="new-badge">SOON!</span>
+                        </a>
+                    </div>
+                    <div class="menu-item">
+                        <a href="library.html">
+                            <span class="icon">📚</span>CODE LIBRARY
+                            <!--<span class="new-badge" style="background-color: #009dff;">NEW!</span>-->
+                            <span class="new-badge">SOON!</span>
+                        </a>
+                    </div>
+                    <div class="menu-item">
+                        <a href="achievements.html">
+                            <span class="icon">🏆</span>ACHIEVEMENTS
+                            <!--<span class="new-badge" style="background-color: #009dff;">NEW!</span>-->
+                        </a>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="section-header">FEEDBACK</div>
+                    <!--<div class="menu-item">
+                    <span class="icon">📹</span>YOUR OPINION
+                </div>-->
+                    <div class="menu-item" onclick="shidItem('menu-item-email')">
+                        <span class="icon">✉️</span>CONTACT
+                    </div>
+                    <div class="menu-item-email hidden" id="menu-item-email">
+                        <p>Copying is not enabled so bots don't spam my email :I</p>
+                        <img src="images/email.png" alt="" srcset="">
+                    </div>
+                    <a class="menu-item" target="_blank" href="https://users4.smartgb.com/g/g.php?a=s&amp;i=g44-82919-b0">
+                        <span class="icon">📘</span>GUESTBOOK
+                    </a>
+                </div>
+            </div>
+
+            <div class="content">
+                <img src="images/scout.webp" alt="My Scout" class="character">
+            </div>
+
+            <div class="friends-panel">
+                <!--<div class="friends-header">
+            <div class="friends-title">COOL CITIES</div>
+                <div class="friends-avatars">
+                    <div class="friend-avatar active"><p>1</p></div>
+                    <div class="friend-avatar"><p>2</p></div>
+                    <div class="friend-avatar"><p>3</p></div>
+                    <div class="friend-avatar"><p>4</p></div>
+                    <div class="friend-avatar"><p>5</p></div>
+                </div>
+               <div class="search-icon">🔍</div> 
+            </div> -->
+                <div class="menu-item" onclick="toggleServerBrowser('neocities')">
+                    <span class="icon">🔍</span>NEOCITIES
+                </div>
+                <div class="city-content">
+                    <div class="my-button">
+                        Link my site:
+                        <img src="images/button.gif" alt="neocities button" srcset="">
+                    </div>
+                    <textarea name="" id="" disabled="">&lt;a href="https://janco.neocities.org" target="_blank"&gt;&lt;img src="https://janco.neocities.org/public/button.gif" alt="Jofre Neocity Site" srcset=""&gt;&lt;/a&gt;
+                </textarea>
+                </div>
+                <div class="menu-item" onclick="toggleServerBrowser('changelog')">
+                    <span class="icon">📝</span>CHANGELOG
+                    <span class="new-badge">NEW!</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-bar">
+            <button onclick="shidItem('exit-modal')">QUIT</button>
+            <!-- THIS IS GONNA BE SO COOL WHEN I GET IDEAS
+        <div class="icon-group">
+            <div class="small-icon">🎓</div>
+            <div class="small-icon">⚙️</div>
+            <div class="small-icon">💬</div>
+            <div class="small-icon">🔊</div>
+            <div class="small-icon">💡</div>
+        </div>
+    -->
+            <div class="controls">
+                <button>OPTIONS <span class="new-badge">SOON!</span></button>
+                <button>ADVANCED OPTIONS <span class="new-badge" style="right: 10dvw">SOON!</span></button>
+            </div>
+        </div>
+
+        <div class="disonnect-main hidden" id="exit-modal">
+            <div class="disconnect-message">
+                <h2>Quit</h2>
+                <p>Are you sure you would like to leave the site? :(</p>
+                <a href="https://neocities.org/" class="close-button">Yes</a>
+                <button onclick="shidItem('exit-modal')" class="close-button">No I want to stay!</button>
+            </div>
+        </div>
+
+
+        <script src="js/global.js"></script>
+        <script src="js/main.js"></script>
+<!-- Added by website-downloader.com to the free version of this archive. -->
+<div style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#ffffff;color:#0f172a;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 2px 8px rgba(15,23,42,.12);padding:8px 12px;max-width:280px">
+  <a href="https://website-downloader.com" style="color:#2563eb;text-decoration:underline;font-weight:600" target="_blank" rel="noopener">website-downloader.com</a>
+  <span style="color:#475569"> — saved offline for free</span>
+</div>
+
+</body></html>
