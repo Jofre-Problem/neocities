@@ -1,0 +1,1030 @@
+<!--
+   ___  ___   _   _ _____ _____ _ _____ 
+  |_  |/ _ \ | \ | /  __ \  _  ( )  ___|
+    | / /_\ \|  \| | /  \/ | | |/\ `--. 
+    | |  _  || . ` | |   | | | |  `--. \
+/\__/ / | | || |\  | \__/\ \_/ / /\__/ /
+\____/\_| |_/\_| \_/\____/\___/  \____/
+
+Hey! Welcome to the page. This is still heavilly under construction,
+but I hope you like it regardless!
+--><!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jofre FF2 Stats</title>
+    <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/library.css">
+
+    <!-- PRISM -->
+    <link rel="stylesheet" href="css/prism.css">
+
+    <link rel="icon" href="images/logo-tf2.png" type="image/x-icon">
+
+    <style>
+               .loadout-slot {
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .loadout-slot:hover {
+            background-color: #1f1f1f;
+        }
+
+        /* ===== POP-UP 1:1 STRANGE TF2 ===== */
+        .strange-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 8, 6, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            padding: 16px;
+        }
+
+        .strange-modal-overlay.open {
+            display: flex;
+        }
+
+        .strange-card-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 346px;
+        }
+
+        .strange-modal-close {
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #1C1915;
+            border: 1px solid #3A332C;
+            color: #EFE6D2;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .strange-modal-close:hover {
+            background: #3A332C;
+        }
+
+        .strange-card {
+            width: 100%;
+            border: 2px solid #CF6A32;
+            background: radial-gradient(circle 224px at 50% 108px, #333333, #1e1e1e);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+            font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+            text-align: left;
+            box-sizing: border-box;
+            letter-spacing: normal;
+        }
+
+        .strange-card-content {
+            display: flex;
+            flex-direction: column;
+            row-gap: 6px;
+            padding: 8px 12px 14px;
+            box-sizing: border-box;
+        }
+
+        .strange-icon {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            height: 196px;
+            padding-left: 8px;
+        }
+
+        .strange-icon img {
+            max-width: 192px;
+            max-height: 192px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .strange-separator {
+            background-color: #67707b;
+            height: 1px;
+            width: 100%;
+            margin: 6px 0 8px;
+        }
+
+        .strange-title {
+            font-size: 24px;
+            line-height: 29px;
+            font-weight: 400;
+            color: #CF6A32;
+            margin: 0;
+        }
+
+        .strange-game-info {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            column-gap: 8px;
+            margin: 2px 0 6px;
+        }
+
+        .strange-game-icon {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .strange-subtitle {
+            font-size: 13px;
+            line-height: 17px;
+            color: #9a9fa5;
+        }
+
+        .strange-attrs {
+            font-size: 13px;
+            line-height: 19px;
+            color: #8b929a;
+        }
+
+        .strange-attrs .attr-blue {
+            color: #66a9d9;
+        }
+
+        .strange-attrs .attr-date {
+            color: #cfd4d8;
+        }
+        @font-face {
+            font-family: 'TF2 Build';
+            src: url('fonts/tf2build.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        .stats-container {
+            max-width: 980px;
+            margin: 24px auto;
+            padding: 0 16px;
+            font-family: 'TF2 Build', system-ui, -apple-system, sans-serif;
+            letter-spacing: 0.4px;
+        }
+
+        /* ===== CAJA DE 3 ÍTEMS (#76, #60, #76) ===== */
+        .loadout-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 580px;
+            margin: 0 auto 24px auto;
+        }
+
+        .loadout-slot {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            background-color: #141414;
+            border: 1.5px solid #CF6A32;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            box-sizing: border-box;
+        }
+
+        .loadout-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .craft-number {
+            position: absolute;
+            bottom: 6px;
+            right: 10px;
+            color: #CF6A32;
+            font-size: 26px;
+            font-weight: 400;
+            line-height: 1;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            user-select: none;
+        }
+
+        @media (max-width: 500px) {
+            .loadout-showcase {
+                gap: 8px;
+            }
+            .craft-number {
+                font-size: 18px;
+                bottom: 4px;
+                right: 6px;
+            }
+        }
+
+        /* ===== PANEL DE STATS ===== */
+        .panel {
+            background-color: #1C1915;
+            border: 1px solid #3A332C;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            margin-bottom: 24px;
+        }
+
+        .box-heading {
+            padding: 12px 18px;
+            background-color: #14110E;
+            border-bottom: 1px solid #3A332C;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .box-title {
+            margin: 0;
+            color: #CF6A32;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .box-subtitle {
+            color: #A89C88;
+            font-size: 13px;
+            text-decoration: underline;
+        }
+
+        .summary-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 16px;
+            background-color: #211D19;
+            border-bottom: 1px solid #3A332C;
+        }
+
+        .summary-box {
+            background-color: #16130F;
+            border: 1px solid #3A332C;
+            border-radius: 4px;
+            padding: 10px 12px;
+            text-align: center;
+        }
+
+        .summary-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #A89C88;
+            letter-spacing: 0.6px;
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #F09245;
+        }
+
+        .ranks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 16px;
+        }
+
+        .rank-card {
+            display: grid;
+            grid-template-columns: 195px 1fr auto;
+            gap: 14px;
+            align-items: center;
+            background-color: #25201B;
+            border: 1px solid #3A332C;
+            border-left: 5px solid #CF6A32;
+            border-radius: 4px;
+            padding: 12px 14px;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .rank-card:hover {
+            background-color: #2E2822;
+            transform: translateX(2px);
+        }
+
+        .tier-low   { border-left-color: #8a8275; }
+        .tier-mid   { border-left-color: #6b8e4e; }
+        .tier-high  { border-left-color: #4b8bbe; }
+        .tier-elite { border-left-color: #CF6A32; }
+        .tier-gold  { border-left-color: #e2b007; background-color: #292316; }
+
+        .rank-header {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .rank-index {
+            font-size: 11px;
+            color: #857A68;
+            font-weight: 600;
+        }
+
+        .rank-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #EFE6D2;
+            text-decoration: none;
+        }
+
+        .rank-name:hover {
+            color: #F09245;
+            text-decoration: underline;
+        }
+
+        .tier-gold .rank-name {
+            color: #ffd700;
+        }
+
+        .rank-date {
+            font-size: 12px;
+            color: #A89C88;
+        }
+
+        .rank-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .rank-stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .stat-pill {
+            background-color: #16130F;
+            border: 1px solid #3A332C;
+            border-radius: 3px;
+            padding: 3px 8px;
+            font-size: 12px;
+            color: #DCD2BF;
+        }
+
+        .stat-pill b {
+            color: #F09245;
+        }
+
+        .rank-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            font-size: 12px;
+            color: #A89C88;
+        }
+
+        .rank-meta-row b {
+            color: #CFC5B2;
+            font-weight: 600;
+        }
+
+        .rank-meta-row a {
+            color: #7ab3e0;
+            text-decoration: none;
+        }
+
+        .rank-meta-row a:hover {
+            text-decoration: underline;
+        }
+
+        .video-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #3d4450;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 3px;
+            border: 1px solid #525b6b;
+            white-space: nowrap;
+            transition: background-color 0.15s ease;
+        }
+
+        .video-btn:hover {
+            background-color: #c4302b;
+            border-color: #e04641;
+        }
+
+        @media (max-width: 780px) {
+            .summary-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .rank-card {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .video-btn {
+                width: fit-content;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="index.html" class="nav-item">Home</a>
+        <a href="general.html" class="nav-item">General</a>
+        <a href="library.html" class="nav-item">Library</a>
+        <a href="images.html" class="nav-item">Images</a>
+        <a href="spells.html" class="nav-item">Spells</a>
+        <a href="stats.html" class="nav-item">Stats </a>
+        <a href="stats_lowcraft.html" class="nav-item active">Stats Variant</a>
+    </div>
+
+    <div class="stats-container">
+        <!-- 3 ELEMENTOS STRANGE (#76, #60, #76) -->
+      <div class="loadout-showcase">
+            <div class="loadout-slot"
+                 data-title="Strange Deep Cover Operator #76"
+                 data-subtitle="Strange Hat - Points Scored: 0"
+                 data-attrs="(Player Hits: 0)<br>(Full Health Kills: 0)<br>(Unusual-Wearing Player Kills: 0)<br>Paint Color: A Distinctive Lack of Hue<br><span class='attr-blue'>Gift from: BaconPlague</span><br><span class='attr-date'>Date Received: Friday, December 25, 2026<br>(17:37:36) GMT</span>">
+                <img src="images/bp_deep_cover.webp" alt="Deep Cover Operator">
+                <span class="craft-number">#76</span>
+            </div>
+
+            <div class="loadout-slot"
+                 data-title="Strange Toowoomba Tunic #60"
+                 data-subtitle="Strange Tunic - Points Scored: 0"
+                 data-attrs="(Fires Survived: 0)<br>(Freezecam Taunt Appearances: 0)<br>(Damage Dealt: 0)<br><span class='attr-blue'>Crafted by ▯~D~💜</span><br>Style: Knight<br><span class='attr-blue'>Gift from: BaconPlague</span><br><span class='attr-date'>Date Received: Friday, December 25, 2026<br>(17:37:44) GMT</span>">
+                <img src="images/bp_toowoomba.png" alt="Toowoomba Tunic">
+                <span class="craft-number">#60</span>
+            </div>
+
+            <div class="loadout-slot"
+                 data-title="Strange Archer's Groundings #76"
+                 data-subtitle="Strange Boots - Points Scored: 0"
+                 data-attrs="(Kills While Low Health: 0)<br>(Point Blank Kills: 0)<br>(Airborne Enemy Kills: 0)<br><span class='attr-blue'>Crafted by dedcet</span><br><span class='attr-blue'>Gift from: BaconPlague</span><br><span class='attr-date'>Date Received: Friday, December 25, 2026<br>(17:37:52) GMT</span>">
+                <img src="images/bp_archer.png" alt="Archer's Groundings">
+                <span class="craft-number">#76</span>
+            </div>
+        </div>
+
+        <!-- PANEL DE NIVELES (VALORES EN 0) -->
+        <section class="panel">
+            <div class="box-heading">
+                <h2 class="box-title">Freak Fortress Stats Track 2026</h2>
+                <span class="box-subtitle">Starting from 25 December 2026</span>
+            </div>
+
+            <!-- RESUMEN GENERAL EN 0 -->
+            <div class="summary-bar">
+                <div class="summary-box">
+                    <div class="summary-label">Current Rank</div>
+                    <div class="summary-value" style="color:#ffd700;">Mannceaux Signaturet</div>
+                </div>
+                <div class="summary-box">
+                    <div class="summary-label">Total Points</div>
+                    <div class="summary-value">0</div>
+                </div>
+                <div class="summary-box">
+                    <div class="summary-label">Total Damage</div>
+                    <div class="summary-value">0</div>
+                </div>
+                <div class="summary-box">
+                    <div class="summary-label">Players Hit</div>
+                    <div class="summary-value">0</div>
+                </div>
+            </div>
+
+            <!-- LISTA DE RANGOS -->
+            <div class="ranks-list">
+                <!-- 1. Ragged -->
+                <div class="rank-card tier-low">
+                    <div class="rank-header">
+                        <span class="rank-index">#01</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Ragged</a>
+                        <span class="rank-date">3/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_2fortdesk</span>
+                            <span><b>Boss:</b> Easter Bunny</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/76561198155953337/" target="_blank" rel="noopener">Blorbo Collector</a></span>
+                            <span><b>Damage:</b> 0</span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/ayBnFhrE5sg" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 2. Tacky -->
+                <div class="rank-card tier-low">
+                    <div class="rank-header">
+                        <span class="rank-index">#02</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Tacky</a>
+                        <span class="rank-date">3/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_2fortdesk</span>
+                            <span><b>Boss:</b> HHH</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/76561199075485223/" target="_blank" rel="noopener">Arusu</a></span>
+                            <span><b>Damage:</b> 0</span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/n1YjFWrzEuA" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 3. Second Hand -->
+                <div class="rank-card tier-low">
+                    <div class="rank-header">
+                        <span class="rank-index">#03</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Second Hand</a>
+                        <span class="rank-date">3/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_2fortdesk</span>
+                            <span><b>Boss:</b> HHH</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/76561199075485223/" target="_blank" rel="noopener">Arusu</a></span>
+                            <span><b>Damage:</b> 0</span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/n1YjFWrzEuA" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 4. Odious -->
+                <div class="rank-card tier-low">
+                    <div class="rank-header">
+                        <span class="rank-index">#04</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Odious</a>
+                        <span class="rank-date">3/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_2fortdesk</span>
+                            <span><b>Boss:</b> Saxton Hale</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/kluri/" target="_blank" rel="noopener">kluri</a></span>
+                            <span><b>Damage:</b> 0</span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/Rye1q909ztQ" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 5. Garish -->
+                <div class="rank-card tier-mid">
+                    <div class="rank-header">
+                        <span class="rank-index">#05</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Garish</a>
+                        <span class="rank-date">3/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_2fortdesk</span>
+                            <span><b>Boss:</b> CBS</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/76561199477636001/" target="_blank" rel="noopener">Alan</a></span>
+                            <span><b>Damage:</b> 0</span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/Rye1q909ztQ" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 6. Comfortable -->
+                <div class="rank-card tier-mid">
+                    <div class="rank-header">
+                        <span class="rank-index">#06</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Comfortable</a>
+                        <span class="rank-date">3/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_2fortdesk</span>
+                            <span><b>Boss:</b> HHH</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/76561198062180069/" target="_blank" rel="noopener">Summer☁Cloud☁</a></span>
+                            <span><b>Damage:</b> 0</span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/Rye1q909ztQ" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 7. Dapper -->
+                <div class="rank-card tier-mid">
+                    <div class="rank-header">
+                        <span class="rank-index">#07</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Dapper</a>
+                        <span class="rank-date">3/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_2fortdesk</span>
+                            <span><b>Boss:</b> Easter Bunny</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/poonki/" target="_blank" rel="noopener">Poonki</a></span>
+                            <span><b>Damage:</b> 0</span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/Rye1q909ztQ" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 8. Sharp -->
+                <div class="rank-card tier-mid">
+                    <div class="rank-header">
+                        <span class="rank-index">#08</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Sharp</a>
+                        <span class="rank-date">3/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_forest_station</span>
+                            <span><b>Boss:</b> Rock</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/76561198202192432/" target="_blank" rel="noopener">Zapp Brannigan</a></span>
+                            <span><b>Damage:</b> 0</span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/T-_xHVfqMbE" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 9. Fancy -->
+                <div class="rank-card tier-high">
+                    <div class="rank-header">
+                        <span class="rank-index">#09</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Fancy</a>
+                        <span class="rank-date">4/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_crevice_skial</span>
+                            <span><b>Boss:</b> Rock</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/76561199111488868/" target="_blank" rel="noopener">Evanson</a></span>
+                            <span><b>Damage:</b> 0</span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/ffnm5pWSx4M?t=808" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 10. Fancy Shmancy -->
+                <div class="rank-card tier-high">
+                    <div class="rank-header">
+                        <span class="rank-index">#10</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Fancy Shmancy</a>
+                        <span class="rank-date">5/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_egyptspot_b5</span>
+                            <span><b>Boss:</b> Dave</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/76561198048802421/" target="_blank" rel="noopener">돌아온!!까마귀!!</a></span>
+                            <span><b>Damage:</b> 0</span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/isNot2mGhtw?t=363" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 11. Fashionable -->
+                <div class="rank-card tier-high">
+                    <div class="rank-header">
+                        <span class="rank-index">#11</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Fashionable</a>
+                        <span class="rank-date">5/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_bigrock</span>
+                            <span><b>Boss:</b> Mr Major Crits</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/76561198774158444/" target="_blank" rel="noopener">scout star</a></span>
+                            <span><b>Damage:</b> 0</span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/50nwN4VHT7k?t=1200" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 12. Glamorous -->
+                <div class="rank-card tier-high">
+                    <div class="rank-header">
+                        <span class="rank-index">#12</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Glamorous</a>
+                        <span class="rank-date">5/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_urban_works</span>
+                            <span><b>Boss:</b> Rock</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/76561198351475977/" target="_blank" rel="noopener">Unwashed Mashed Potatoes</a></span>
+                            <span><b>Damage:</b> 0</span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/8WHbLI24PEok" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 13. Posh -->
+                <div class="rank-card tier-elite">
+                    <div class="rank-header">
+                        <span class="rank-index">#13</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Posh</a>
+                        <span class="rank-date">9/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_2fortdesk</span>
+                            <span><b>Boss:</b> MGE Soldier</span>
+                            <span><b>Damage:</b> 0</span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/ygLihZ9UumQ?t=94" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 14. Fabulous -->
+                <div class="rank-card tier-elite">
+                    <div class="rank-header">
+                        <span class="rank-index">#14</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Fabulous</a>
+                        <span class="rank-date">9/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_2fortdesk</span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/PqFdhqDeySs" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 15. Stunning -->
+                <div class="rank-card tier-elite">
+                    <div class="rank-header">
+                        <span class="rank-index">#15</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Stunning</a>
+                        <span class="rank-date">9/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_skyhigh_resort</span>
+                            <span><b>Boss:</b> Easter Bunny</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/76561198351475977/" target="_blank" rel="noopener">???</a></span>
+                            <span><b>Damage:</b> 0</span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/HxF68ks_lpM" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 16. Epic -->
+                <div class="rank-card tier-elite">
+                    <div class="rank-header">
+                        <span class="rank-index">#16</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Epic</a>
+                        <span class="rank-date">12/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_jurassic</span>
+                            <span><b>Boss:</b> Gentlespy</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/76561198135634167/" target="_blank" rel="noopener">IRONSKULL</a></span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/apwuoEQpdrk" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 17. Legendary -->
+                <div class="rank-card tier-gold">
+                    <div class="rank-header">
+                        <span class="rank-index">#17</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Legendary</a>
+                        <span class="rank-date">14/07/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_2fortdesk</span>
+                            <span><b>Boss:</b> Saxton</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/76561198973285658/" target="_blank" rel="noopener">Bob</a></span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/MZ_eUyk1GEo" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 18. Australian -->
+                <div class="rank-card tier-gold">
+                    <div class="rank-header">
+                        <span class="rank-index">#18</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Australian</a>
+                        <span class="rank-date">2/08/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> vsh_egyptspot</span>
+                            <span><b>Boss:</b> Anakin</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/id/76561198973285658/" target="_blank" rel="noopener">Unlucky13</a></span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/BsjiJ4vtbRY?t=68" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 19. Mann Co. Select -->
+                <div class="rank-card tier-gold">
+                    <div class="rank-header">
+                        <span class="rank-index">#19</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Mann Co. Select</a>
+                        <span class="rank-date">17/08/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> Badwater</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/profiles/76561199336793176/" target="_blank" rel="noopener">gabrielcebola</a></span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/FrBceB8mHFc" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+
+                <!-- 20. Mannceaux Signaturet -->
+                <div class="rank-card tier-gold">
+                    <div class="rank-header">
+                        <span class="rank-index">#20</span>
+                        <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Mannceaux Signaturet</a>
+                        <span class="rank-date">3/09/26</span>
+                    </div>
+                    <div class="rank-details">
+                        <div class="rank-stats-row">
+                            <span class="stat-pill"><b>0</b> pts</span>
+                            <span class="stat-pill"><b>0</b> dmg</span>
+                            <span class="stat-pill"><b>0</b> hits</span>
+                        </div>
+                        <div class="rank-meta-row">
+                            <span><b>Map:</b> Crevice</span>
+                            <span><b>Player:</b> <a href="https://steamcommunity.com/profiles/76561198303839794/" target="_blank" rel="noopener">hit rat</a></span>
+                        </div>
+                    </div>
+                    <a class="video-btn" href="https://youtu.be/rAh7kqkVSJo" target="_blank" rel="noopener">▶ Video</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer">
+            <a href="index.html" class="footer-button">« BACK</a>
+            <button class="footer-button hidden">CHECKOUT</button>
+        </div>
+    </div>
+
+    <script src="js/prism.js"></script>
+<!-- Added by website-downloader.com to the free version of this archive. -->
+<div style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#ffffff;color:#0f172a;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 2px 8px rgba(15,23,42,.12);padding:8px 12px;max-width:280px">
+  <a href="https://website-downloader.com" style="color:#2563eb;text-decoration:underline;font-weight:600" target="_blank" rel="noopener">website-downloader.com</a>
+  <span style="color:#475569"> — saved offline for free</span>
+</div>     <!-- POP-UP MODAL STRANGE -->
+    <div class="strange-modal-overlay" id="strangeModal" aria-hidden="true">
+        <div class="strange-card-wrapper">
+            <button class="strange-modal-close" id="strangeModalClose" aria-label="Close">✕</button>
+            <div class="strange-card">
+                <div class="strange-card-content">
+                    <div class="strange-icon">
+                        <img id="sModalImg" src="" alt="">
+                    </div>
+                    <div class="strange-separator"></div>
+                    <h3 class="strange-title" id="sModalTitle"></h3>
+                    <div class="strange-game-info">
+                        <img class="strange-game-icon" src="images/logo-tf2.png" alt="Team Fortress 2">
+                        <div class="strange-subtitle">
+                            Team Fortress 2<br>
+                            <span id="sModalSubtitle"></span>
+                        </div>
+                    </div>
+                    <div class="strange-attrs" id="sModalAttrs"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sModal = document.getElementById('strangeModal');
+        const sModalClose = document.getElementById('strangeModalClose');
+        const sModalImg = document.getElementById('sModalImg');
+        const sModalTitle = document.getElementById('sModalTitle');
+        const sModalSubtitle = document.getElementById('sModalSubtitle');
+        const sModalAttrs = document.getElementById('sModalAttrs');
+
+        document.querySelectorAll('.loadout-slot').forEach(slot => {
+            slot.addEventListener('click', () => {
+                const img = slot.querySelector('img');
+                sModalImg.src = img ? img.src : '';
+                sModalImg.alt = img ? img.alt : '';
+                sModalTitle.textContent = slot.dataset.title || '';
+                sModalSubtitle.textContent = slot.dataset.subtitle || '';
+                sModalAttrs.innerHTML = slot.dataset.attrs || '';
+
+                sModal.classList.add('open');
+                sModal.setAttribute('aria-hidden', 'false');
+            });
+        });
+
+        function closeStrangeModal() {
+            sModal.classList.remove('open');
+            sModal.setAttribute('aria-hidden', 'true');
+        }
+
+        sModalClose.addEventListener('click', closeStrangeModal);
+        sModal.addEventListener('click', (e) => {
+            if (e.target === sModal) closeStrangeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && sModal.classList.contains('open')) {
+                closeStrangeModal();
+            }
+        });
+    </script>
+</body></html>

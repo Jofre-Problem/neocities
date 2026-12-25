@@ -284,10 +284,11 @@ but I hope you like it regardless!
     <div class="nav">
         <a href="index.html" class="nav-item">Home</a>
         <a href="general.html" class="nav-item">General</a>
-        <a class="nav-item active">Spells</a>
+        <a href="library.html" class="nav-item">Library</a>
         <a href="images.html" class="nav-item">Images</a>
-        <a href="spells.html" class="nav-item">Library</a>
+        <a href="spells.html" class="nav-item active">Spells</a>
         <a href="stats.html" class="nav-item">Stats</a>
+        <a href="stats_lowcraft.html" class="nav-item">Stats Variant</a>
     </div>
     
     <div class="spells-container">
@@ -372,6 +373,36 @@ but I hope you like it regardless!
                 </div>
             </div>
         </section>
+        <section class="panel" id="halloween-spells-2">
+            <div class="box-heading">
+                <h2 class="box-title">
+                    More Spells <a href="#halloween-spells-2">#</a>
+                </h2>
+            </div>
+            <div class="box-body">
+                <div class="item-grid">
+                    <!-- Único slot activo (sí abre pop-up) -->
+                    <div class="item"
+                         data-title="Halloween Spell: Die Job"
+                         data-desc="Possess the petrifying power of paranormal paint!
+This spell can be applied to any paintable item."
+                         data-expire="This item will expire on Tuesday, November 11, 2014 (9:00:00) GMT."
+                         data-uses="This is a limited use item. Uses: 1"
+                         data-wiki="https://wiki.teamfortress.com/wiki/Halloween_Spells"
+                         data-tags="Tags: Unique, TF_SpellTool, Not Tradable, Not Marketable">
+                        <img class="img-tf2" src="images/spell-die-job-paint.png" alt="Headless Horseshoes">
+                    </div>
+
+                    <!-- Slots bloqueados con "?" (sin pop-up) -->
+                    <div class="item item-locked"><span class="spell-unknown">?</span></div>
+                    <div class="item item-locked"><span class="spell-unknown">?</span></div>
+                    <div class="item item-locked"><span class="spell-unknown">?</span></div>
+                    <div class="item item-locked"><span class="spell-unknown">?</span></div>
+                    <div class="item item-locked"><span class="spell-unknown">?</span></div>
+                    <div class="item item-locked"><span class="spell-unknown">?</span></div>
+                </div>
+            </div>
+        </section>
 
         <div class="footer">
             <a href="index.html" class="footer-button">« BACK</a>
@@ -427,7 +458,8 @@ but I hope you like it regardless!
         const modalWiki = document.getElementById('modalWiki');
         const modalTags = document.getElementById('modalTags');
 
-        document.querySelectorAll('#halloween-spells .item').forEach(item => {
+      document.querySelectorAll('.panel .item:not(.item-locked)').forEach(item => {
+
             item.addEventListener('click', () => {
                 const img = item.querySelector('img');
                 modalImg.src = img ? img.src : '';

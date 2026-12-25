@@ -1,20 +1,103 @@
-<!--
-   ___  ___   _   _ _____ _____ _ _____ 
-  |_  |/ _ \ | \ | /  __ \  _  ( )  ___|
-    | / /_\ \|  \| | /  \/ | | |/\ `--. 
-    | |  _  || . ` | |   | | | |  `--. \
-/\__/ / | | || |\  | \__/\ \_/ / /\__/ /
-\____/\_| |_/\_| \_/\____/\___/  \____/
-
-Hey! Welcome to the page. This is still heavilly under construction,
-but I hope you like it regardless!
---><!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jofre Catalog</title>
     <link rel="stylesheet" href="css/shop.css">
     <link rel="stylesheet" href="css/general.css">
     <link rel="icon" href="images/logo-tf2.png" type="image/x-icon">
+
+    <style>
+        @font-face {
+            font-family: 'TF2 Build';
+            src: url('fonts/tf2build.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Marco blanco para la foto de ABOUT ME */
+        .about-pic {
+            border: 3px solid #ffffff;
+            box-sizing: border-box;
+        }
+
+        /* Tarjetas 1:1 de TF2 para Slot 1 y Slot 2 */
+        .tf2-tooltip-card {
+            background-color: #1b1b1b;
+            border: 1px solid #2e2e2e;
+            padding: 20px 16px;
+            text-align: center;
+            color: #9e9e9e;
+            font-family: "TF2 Build", Arial, sans-serif;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            box-sizing: border-box;
+            line-height: 1.45;
+            font-size: 12px;
+        }
+
+        .tf2-tooltip-card img.tooltip-item-img {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 12px auto;
+        }
+
+        .tooltip-title {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin: 0 0 6px 0;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .tooltip-title.unusual {
+            color: #8650AC;
+        }
+
+        .tooltip-title.strange {
+            color: #CF6A32;
+        }
+
+        .tooltip-sub {
+            color: #a8a8a8;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+
+        .tooltip-line {
+            margin: 2px 0;
+            color: #9e9e9e;
+        }
+
+        .tooltip-unusual-effect {
+            color: #8650AC;
+            margin: 4px 0;
+        }
+
+        .tooltip-spell {
+            color: #75AADB;
+            margin: 2px 0;
+        }
+
+        .tooltip-spacer {
+            height: 10px;
+        }
+
+        .tooltip-gift {
+            color: #75AADB;
+            margin: 2px 0;
+        }
+
+        .tooltip-date {
+            color: #cfcfcf;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+    </style>
 </head>
 <body>
     <div class="nav">
@@ -24,6 +107,7 @@ but I hope you like it regardless!
         <a href="images.html" class="nav-item">Images</a>
         <a href="spells.html" class="nav-item">Spells</a>
         <a href="stats.html" class="nav-item">Stats</a>
+        <a href="stats_lowcraft.html" class="nav-item">Stats Variant</a>
     </div>
     
     <div class="container">
@@ -82,23 +166,23 @@ but I hope you like it regardless!
                             I started my Steam account since <span class="highlight">2013</span> due to Slender Fortress back on the days of Lunar Republic Gaming.
                         </p><br>
                         <p class="about">
-                            As of <span class="highlight"></span>2016</span> I played Freak Fortress on Panda Community alongside SF2, and then realized my love for the gamemode.
+                            As of <span class="highlight">2016</span> I played Freak Fortress on Panda Community alongside SF2, and then realized my love for the gamemode.
                         </p><br>
                         <p class="about">
                             As of now <span class="highlight">I love FF2</span>, as my Steam Screenshots, Youtube Channel and the many people I met are witness of that.
                         </p>
                     </div>
                     <div class="item">
-                        <img class="scout-pic" src="images/my-scout-2.webp" alt="" srcset="">
+                        <img class="scout-pic about-pic" src="images/my-scout-2.webp" alt="Jofre Sniper" srcset="">
                     </div>
                 </div>
 
-
-                  <div class="tabs">
+                <div class="tabs">
                     <button class="tab active">LOADOUTS</button>
-                    </div>    
+                </div>    
 
                 <div class="items-grid">
+                    <!-- SLOT 1 -->
                     <div class="item">
                         <p class="about">
                             <span class="my-name">Slot 1</span>
@@ -117,18 +201,28 @@ but I hope you like it regardless!
                         </p><br>
                         <p class="about">
                             Which its related to VSH as well lol, but pretty much that.
-                        </p><br>
-                        <p class="about">
-                            
                         </p>
                     </div>
                     <div class="item">
-                        <img class="scout-pic" src="images/1_deepcover.webp" alt="" srcset="">
+                        <div class="tf2-tooltip-card">
+                            <img class="tooltip-item-img" src="images/bp_deep_cover.webp" alt="Deep Cover Operator">
+                            <h3 class="tooltip-title unusual">Strange Unusual<br>Deep Cover Operator</h3>
+                            <div class="tooltip-sub">Strange Hat - Points Scored: 86846</div>
+                            <div class="tooltip-line">(Kills: 46070)</div>
+                            <div class="tooltip-line">(Player Hits: 20991)</div>
+                            <div class="tooltip-line">(Full Health Kills: 20005)</div>
+                            <div class="tooltip-line">Paint Color: Pink as Hell</div>
+                            <div class="tooltip-unusual-effect">★ Unusual Effect: Dead Presidents</div>
+                            <div class="tooltip-spell">Halloween: Chromatic Corruption (spell only active during event)</div>
+                            <div class="tooltip-spell">Halloween: Headless Horseshoes (spell only active during event)</div>
+                            <div class="tooltip-spacer"></div>
+                            <div class="tooltip-gift">Gift from: merrycatty</div>
+                            <div class="tooltip-date">Date Received: miércoles, 29 de julio de 2026<br>(6:38:00)</div>
+                        </div>
                     </div>
 
-
-                         <div class="item">
-                        <div class="item">
+                    <!-- SLOT 2 -->
+                    <div class="item">
                         <p class="about">
                             <span class="my-name">Slot 2</span>
                         </p><br>
@@ -148,21 +242,29 @@ but I hope you like it regardless!
                             So searching around found out the <span class="highlight">Toowoomba</span> and the <span class="highlight">Poacher Safari</span>, however, the Poacher has a shit paint region.
                         </p><br>
                         <p class="about">
-                           So I sold my Snow Scoper and got this one. Lately I was trying to find a Chromatic variant but its not important right now.
+                            So I sold my Snow Scoper and got this one. Lately I was trying to find a Chromatic variant but its not important right now.
                         </p>
-                    </div>                    
+                    </div>
+                    <div class="item">
+                        <div class="tf2-tooltip-card">
+                            <img class="tooltip-item-img" src="images/bp_toowoomba.png" alt="Toowoomba Tunic">
+                            <h3 class="tooltip-title strange">"Strange Fourth<br>Wall Trick"</h3>
+                            <div class="tooltip-sub">Strange Tunic - Points Scored: 86846</div>
+                            <div class="tooltip-line">(Dominations: 560)</div>
+                            <div class="tooltip-line">(Headshot Kills: 34158)</div>
+                            <div class="tooltip-line">(Damage Dealt: 137434643)</div>
+                            <div class="tooltip-line">Paint Color: Australium Gold</div>
+                            <div class="tooltip-spell">Halloween: Spectral Spectrum (spell only active during event)</div>
+                            <div class="tooltip-spell">Halloween: Voices from Below (spell only active during event)</div>
+                            <div class="tooltip-line">Halloween: Victim - Disconnect by User (spell especially active on VSH mode)</div>
+                            <div class="tooltip-spacer"></div>
+                            <div class="tooltip-gift">Gift from: BaconPlague</div>
+                            <div class="tooltip-date">Date Received: miércoles, 22 de julio de 2026<br>(6:48:00)</div>
+                        </div>
+                    </div>
 
-
-                    </div>  
-                     <div class="item">    <img class="scout-pic" src="images/2_toowoomba.webp" alt="" srcset="">
-
-
-                        
-                        
-                
-                    </div>  
-
-                 <div class="item">
+                    <!-- SLOT 3 -->
+                    <div class="item">
                         <p class="about">
                             <span class="my-name">Slot 3</span>
                         </p><br>
@@ -180,22 +282,26 @@ but I hope you like it regardless!
                         </p><br>
                         <p class="about">
                             So this way, I can alternate between Footprints, and it fits with my Isotope loadout.
-                        </p><br>
-           
-                                               </div>  
-                     <div class="item">    <img class="scout-pic" src="images/3_archer.webp" alt="" srcset="">
-
-
-                        
-                        
-                
+                        </p>
                     </div>  
-                        
+                    <div class="item">
+                                            <div class="item">
+                        <div class="tf2-tooltip-card">
+                            <img class="tooltip-item-img" src="images/bp_archer.png" alt="Archer's Groundings">
+                            <h3 class="tooltip-title strange">Strange<br>Archer's Groundings</h3>
+                            <div class="tooltip-sub">Strange Boots - Points Scored: 0</div>
+                            <div class="tooltip-line">(Kills While Low Health: 0)</div>
+                            <div class="tooltip-line">(Point Blank Kills: 0)</div>
+                            <div class="tooltip-line">(Airborne Enemy Kills: 0)</div>
+                            <div class="tooltip-spell">Halloween: Chromatic Corruption (spell only active during event)</div>
+                            <div class="tooltip-spell">Halloween: Corpse Gray Footprints (spell only active during event)</div>
+                            <div class="tooltip-spacer"></div>
+                            <div class="tooltip-gift">Traded with: Ribs</div>
+                            <div class="tooltip-date">Date Received: Wednesday, July 15, 2026 (23:20:31) GMT</div>
+                        </div>
                     </div>
-                <div class="item">     
-                </div>             
-                
-                 
+
+                    </div>
                 </div>              
             </div>
         </div>
@@ -210,4 +316,4 @@ but I hope you like it regardless!
   <a href="https://website-downloader.com" style="color:#2563eb;text-decoration:underline;font-weight:600" target="_blank" rel="noopener">website-downloader.com</a>
   <span style="color:#475569"> — saved offline for free</span>
 </div>
- </body></html>
+</body></html>
