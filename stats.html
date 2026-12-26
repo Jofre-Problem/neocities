@@ -133,7 +133,26 @@ but I hope you like it regardless!
             flex-direction: column;
             gap: 3px;
         }
+.rank-card.tier-red {
+    border-color: #9E3430;
+    border-left-color: #9E3430;
+    background-color: rgba(158, 52, 48, 0.22); /* Fondo rojizo translúcido */
+}
 
+.rank-card.tier-red .rank-name,
+.rank-card.tier-red .rank-index {
+    color: #e07a75; /* Rojo más claro para que se lea bien sobre fondo oscuro */
+}.rank-card.tier-purple {
+    border-color: #8650AC;
+    /* Si tu .tier-gold usa borde izquierdo o fondo, ajusta según corresponda: */
+    border-left-color: #8650AC;
+    background-color: rgba(134, 80, 172, 0.12);
+}
+
+.rank-card.tier-purple .rank-name,
+.rank-card.tier-purple .rank-index {
+    color: #b47fe0; /* Morado más claro para que se lea bien sobre fondo oscuro */
+}
         .rank-index {
             font-size: 11px;
             color: #857A68;
@@ -263,7 +282,7 @@ but I hope you like it regardless!
             </div>
 
             <div class="ranks-list">
-                <div class="rank-card tier-gold">
+                <div class="rank-card tier-red">
                     <div class="rank-header">
                         <span class="rank-index">ACTUAL</span>
                         <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Hale Destroyer</a>
@@ -676,7 +695,7 @@ but I hope you like it regardless!
                 </div>
 
                 <!-- 17. Legendary -->
-                <div class="rank-card tier-gold">
+                <div class="rank-card tier-purple">
                     <div class="rank-header">
                         <span class="rank-index">#17</span>
                         <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Legendary</a>
@@ -698,7 +717,7 @@ but I hope you like it regardless!
                 </div>
 
                 <!-- 18. Australian -->
-                <div class="rank-card tier-gold">
+                <div class="rank-card tier-purple">
                     <div class="rank-header">
                         <span class="rank-index">#18</span>
                         <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Australian</a>
@@ -720,7 +739,7 @@ but I hope you like it regardless!
                 </div>
 
                 <!-- 19. Mann Co. Select -->
-                <div class="rank-card tier-gold">
+                <div class="rank-card tier-purple">
                     <div class="rank-header">
                         <span class="rank-index">#19</span>
                         <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Mann Co. Select</a>
@@ -741,7 +760,7 @@ but I hope you like it regardless!
                 </div>
 
                 <!-- 20. Mannceaux Signaturet -->
-                <div class="rank-card tier-gold">
+                <div class="rank-card tier-red">
                     <div class="rank-header">
                         <span class="rank-index">#20</span>
                         <a class="rank-name" href="https://imgur.com/a/HcGiMT0" target="_blank" rel="noopener">Mannceaux Signaturet</a>
