@@ -29,6 +29,7 @@
 
         /* Tarjetas 1:1 de TF2 para Slot 1 y Slot 2 */
 .tf2-tooltip-card {
+     position: relative;
     background-color: #1b1b1b;
     border: 1px solid #2e2e2e;
     padding: 20px 16px;
@@ -41,8 +42,52 @@
     box-sizing: border-box;
     line-height: 1.45;
     font-size: 12px;
+}.tooltip-corner-icons {
+    position: absolute;
+    top: 5px;      /* Distancia desde arriba */
+
+    display: flex;
+    flex-direction: column; /* Uno debajo del otro */
+    gap: 0px;       /* Espacio entre las dos imágenes */
+    align-items: center;
+}
+/* Tamaño de las imágenes pequeñas */
+.tooltip-corner-icons img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+    
+}.tooltip-corner-icons.right {
+    right: 7px;
+}
+.tooltip-unusual-anim {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    width: 110px; /* Ajusta el tamaño del efecto a tu gusto */
+    height: 110px;
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+    z-index: 1; /* Lo pone detrás del sombrero; usa z-index: 3 para ponerlo encima */
+    opacity: 0;
+    pointer-events: none; /* Evita que interfiera con el cursor */
+    transition: opacity 0.2s ease;
 }
 
+/* Aparece al pasar el mouse por la tarjeta */
+.tf2-tooltip-card:hover .tooltip-unusual-anim {
+    opacity: 1;
+}
+.tooltip-corner-icons.left {
+    left: 10px;
+    top: 7px;
+     opacity: 0;
+    transition: opacity 0.2s ease; /* Efecto de aparición suave */   
+}
+.tf2-tooltip-card:hover .tooltip-corner-icons.left {
+    opacity: 1;
+}
         .tf2-tooltip-card img.tooltip-item-img {
             width: 72px;
             height: 72px;
@@ -50,7 +95,13 @@
             display: block;
             margin: 0 auto 12px auto;
         }
-
+.inline-spell-icon {
+    height: 1.05em;       /* Se adapta al tamaño de la letra */
+    width: auto;
+    vertical-align: -0.15em; /* Lo alinea bien con el texto */
+    display: inline-block;
+    margin: 0 2px;        /* Pequeño espacio a los lados */
+}
         .tooltip-title {
             font-family: "TF2 Build", Arial, sans-serif;
             font-size: 15px;
@@ -189,45 +240,65 @@
                     <button class="tab active">LOADOUTS</button>
                 </div>    
 
-                <div class="items-grid">
-                    <!-- SLOT 1 -->
-                    <div class="item">
-                        <p class="about">
-                            <span class="my-name">Slot 1</span>
-                        </p><br>
-                        <p class="about" style="font-family: 'TF2 Secondary', Arial, sans-serif;">
-                            We start with my <span class="highlight">Strange Unusual CC+HH Deep Cover Operator</span> which its a 1:1 & 1:8 of CC+HH Strange Unusuals. Which its awesome by itself.
-                        </p><br>
-                        <p class="about" style="font-family: 'TF2 Secondary', Arial, sans-serif;">
-                            As the way I got it its from Asphynxia for <span class="highlight">200 keys</span>, leaving my Spectral Spectrum goal plus my Crone Dome but I am okay with it now.
-                        </p><br>
-                        <p class="about" style="font-family: 'TF2 Secondary', Arial, sans-serif;">
-                            All the stats shown here are from all my hats since last year as I had to grind with the previous stats I had back on 2020.
-                        </p><br>
-                        <p class="about" style="font-family: 'TF2 Secondary', Arial, sans-serif;">
-                            As for the effect <span class="highlight">"Dead Presidents"</span>, initially I didnt like that much but the money itself has Saxton
-                        </p><br>
-                        <p class="about" style="font-family: 'TF2 Secondary', Arial, sans-serif;">
-                            Which its related to VSH as well lol, but pretty much that.
-                        </p>
-                    </div>
-                    <div class="item">
-                        <div class="tf2-tooltip-card">
-                            <img class="tooltip-item-img" src="images/bp_deep_cover.webp" alt="Deep Cover Operator">
-                            <h3 class="tooltip-title unusual">Strange Unusual<br>Deep Cover Operator</h3>
-                            <div class="tooltip-sub">Strange Hat - Points Scored: 86846</div>
-                            <div class="tooltip-line">(Kills: 46070)</div>
-                            <div class="tooltip-line">(Player Hits: 20991)</div>
-                            <div class="tooltip-line">(Full Health Kills: 20005)</div>
-                            <div class="tooltip-line">Paint Color: Pink as Hell</div>
-                            <div class="tooltip-unusual-effect">★ Unusual Effect: Dead Presidents</div>
-                            <div class="tooltip-spell">Halloween: Chromatic Corruption (spell only active during event)</div>
-                            <div class="tooltip-spell">Halloween: Headless Horseshoes (spell only active during event)</div>
-                            <div class="tooltip-spacer"></div>
-                            <div class="tooltip-gift">Gift from: merrycatty</div>
-                            <div class="tooltip-date">Date Received: miércoles, 29 de julio de 2026<br>(6:38:00)</div>
-                        </div>
-                    </div>
+<div class="items-grid">
+    <!-- SLOT 1 -->
+    <div class="item">
+        <p class="about">
+            <span class="my-name">Slot 1</span>
+        </p><br>
+        <p class="about" style="font-family: 'TF2 Secondary', Arial, sans-serif;">
+            We start with my 
+            <span class="highlight">
+                Strange Unusual 
+                <img class="inline-spell-icon" src="images/cc.svg" alt="CC"> <img class="inline-spell-icon" src="images/hhfp.svg" alt="HH"> 
+                Deep Cover Operator
+            </span> 
+            which its a 1:1 & 1:8 of 
+           CC+HH Strange Unusuals. Which its awesome by itself.
+        </p><br>
+        <p class="about" style="font-family: 'TF2 Secondary', Arial, sans-serif;">
+            As the way I got it its from Asphynxia for <span class="highlight">200 keys</span>, leaving my Spectral Spectrum goal plus my Crone Dome but I am okay with it now.
+        </p><br>
+        <p class="about" style="font-family: 'TF2 Secondary', Arial, sans-serif;">
+            All the stats shown here are from all my hats since last year as I had to grind with the previous stats I had back on 2020.
+        </p><br>
+        <p class="about" style="font-family: 'TF2 Secondary', Arial, sans-serif;">
+            As for the effect <span class="highlight">"Dead Presidents"</span>, initially I didnt like that much but the money itself has Saxton
+        </p><br>
+        <p class="about" style="font-family: 'TF2 Secondary', Arial, sans-serif;">
+            Which its related to VSH as well lol, but pretty much that.
+        </p>
+    </div>
+<div class="item">
+    <div class="tf2-tooltip-card">
+        <!-- Contenedor con tus 2 imágenes en la esquina -->
+        <div class="tooltip-corner-icons right">
+            <img src="images/bp_unu.png" alt="Unusual">
+            <img src="images/bp_strange.png" alt="Strange">
+        </div>
+        <div class="tooltip-corner-icons left" style="gap: 4px;">
+            <img src="images/hhfp.svg" alt="Icono 1" style="width: 22px; height: 22px; ">
+            <img src="images/cc.svg" alt="Icono 2" style="width: 22px; height: 22px;">
+        </div>
+        <div class="tooltip-img-wrapper">
+    <img class="tooltip-unusual-anim" src="images/dead_presidents.webp" alt="Dead Presidents Effect">
+    <img class="tooltip-item-img" src="images/bp_deep_cover.webp" alt="Deep Cover Operator">
+</div>
+
+        <h3 class="tooltip-title unusual">Strange Unusual<br>Deep Cover Operator</h3>
+        <div class="tooltip-sub">Strange Hat - Points Scored: 86846</div>
+        <div class="tooltip-line">(Kills: 46070)</div>
+        <div class="tooltip-line">(Player Hits: 20991)</div>
+        <div class="tooltip-line">(Full Health Kills: 20005)</div>
+        <div class="tooltip-line">Paint Color: Pink as Hell</div>
+        <div class="tooltip-unusual-effect">★ Unusual Effect: Dead Presidents</div>
+        <div class="tooltip-spell">Halloween: Chromatic Corruption (spell only active during event)</div>
+        <div class="tooltip-spell">Halloween: Headless Horseshoes (spell only active during event)</div>
+        <div class="tooltip-spacer"></div>
+        <div class="tooltip-gift">Gift from: merrycatty</div>
+        <div class="tooltip-date">Date Received: miércoles, 29 de julio de 2026<br>(6:38:00)</div>
+    </div>
+</div>
 
                     <!-- SLOT 2 -->
                     <div class="item">
@@ -255,6 +326,16 @@
                     </div>
                     <div class="item">
                         <div class="tf2-tooltip-card">
+
+        <div class="tooltip-corner-icons left" style="gap: 4px;">
+            <img src="images/ss.svg" alt="Icono 1" style="width: 22px; height: 22px; ">
+            <img src="images/vfb.svg" alt="Icono 2" style="width: 22px; height: 22px;">
+        </div>
+                            
+        <div class="tooltip-corner-icons right">
+            <img src="images/bp_strange.png" alt="Strange">
+        </div>
+
                             <img class="tooltip-item-img" src="images/bp_toowoomba.png" alt="Toowoomba Tunic">
                             <h3 class="tooltip-title strange">"Strange Fourth<br>Wall Trick"</h3>
                             <div class="tooltip-sub">Strange Tunic - Points Scored: 86846</div>
@@ -295,6 +376,15 @@
                     <div class="item">
                                             <div class="item">
                         <div class="tf2-tooltip-card">
+        <div class="tooltip-corner-icons left" style="gap: 4px;">
+            <img src="images/cc.svg" alt="Icono 1" style="width: 22px; height: 22px; ">
+            <img src="images/cgfp.svg" alt="Icono 2" style="width: 22px; height: 22px;">
+        </div>
+
+        <div class="tooltip-corner-icons right">
+            <img src="images/bp_strange.png" alt="Strange">
+        </div>
+
                             <img class="tooltip-item-img" src="images/bp_archer.png" alt="Archer's Groundings">
                             <h3 class="tooltip-title strange">Strange<br>Archer's Groundings</h3>
                             <div class="tooltip-sub">Strange Boots - Points Scored: 0</div>
